@@ -1,0 +1,13 @@
+# Backend Java / Maven
+backend/target/
+*.class
+
+# Front Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Sistema e editor
+.DS_Store
+.idea/
+.vscode/

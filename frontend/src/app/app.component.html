@@ -1,0 +1,56 @@
+<!--
+  Template da tela. Coisas para reparar:
+  - [(ngModel)] liga o campo à variável do componente (o que digita, vai para a variável).
+  - (click) e (ngSubmit) chamam métodos do componente.
+  - *ngFor repete um pedaço de HTML para cada item da lista.
+  - *ngIf só mostra o pedaço se a condição for verdadeira.
+  - {{ }} mostra o valor de uma variável na tela.
+-->
+<main class="pagina">
+  <h1>Minhas tarefas</h1>
+  <p class="subtitulo">Front em Angular, API em Java (Spring Boot)</p>
+
+  <form class="formulario" (ngSubmit)="adicionar()">
+    <input
+      type="text"
+      name="titulo"
+      placeholder="Título da tarefa"
+      maxlength="120"
+      [(ngModel)]="novoTitulo"
+    />
+    <input
+      type="text"
+      name="descricao"
+      placeholder="Descrição (opcional)"
+      maxlength="500"
+      [(ngModel)]="novaDescricao"
+    />
+    <button type="submit" [disabled]="!novoTitulo.trim()">Adicionar</button>
+  </form>
+
+  <p class="erro" *ngIf="erro">{{ erro }}</p>
+  <p *ngIf="carregando">Carregando...</p>
+
+  <p class="contador" *ngIf="!carregando && tarefas.length > 0">
+    {{ emAberto }} tarefa(s) em aberto de {{ tarefas.length }}
+  </p>
+
+  <p *ngIf="!carregando && !erro && tarefas.length === 0">
+    Nenhuma tarefa ainda. Adicione a primeira acima.
+  </p>
+
+  <ul class="lista">
+    <li *ngFor="let tarefa of tarefas" [class.concluida]="tarefa.concluida">
+      <label>
+        <input
+          type="checkbox"
+          [checked]="tarefa.concluida"
+          (change)="alternarConcluida(tarefa)"
+        />
+        <span class="titulo">{{ tarefa.titulo }}</span>
+      </label>
+      <span class="descricao" *ngIf="tarefa.descricao">{{ tarefa.descricao }}</span>
+      <button type="button" class="apagar" (click)="apagar(tarefa)">Apagar</button>
+    </li>
+  </ul>
+</main>
