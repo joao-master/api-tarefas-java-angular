@@ -2,6 +2,8 @@
 
 Lista de tarefas com API em Java (Spring Boot), tela em Angular e banco PostgreSQL rodando no Docker: criar, listar, concluir, reabrir e apagar.
 
+![Tela do projeto](preview.png)
+
 Fiz esse projeto para estudar Java e Angular, que são novos para mim. Eu já tinha feito uma API de tarefas em C# e um painel em React; aqui a ideia é a mesma, mudando a tecnologia para aprender como cada uma trabalha. O código está comentado em português para eu conseguir reler e entender parte a parte.
 
 ## O que precisa instalar
