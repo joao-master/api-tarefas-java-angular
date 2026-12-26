@@ -52,11 +52,18 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
-        <!-- Banco H2: roda em memória, sem instalar nada. Ótimo para estudar. -->
+        <!-- Banco PostgreSQL: roda num container Docker (docker-compose.yml). -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Banco H2: só para os testes automatizados, em memória. -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>runtime</scope>
+            <scope>test</scope>
         </dependency>
 
         <!-- Bibliotecas para escrever testes. -->
